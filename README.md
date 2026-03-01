@@ -1,48 +1,99 @@
-# Petal.AI
+<p align="center">
+  <img src="Petal.AI/Assets.xcassets/AppIcon.appiconset/1024.png" alt="Petal.AI" width="250"/>
+</p>
 
-## Project Overview
+<p align="center">
+  <strong>Petal.AI</strong><br>
+  An AI-powered iOS tutoring app built in SwiftUI
+</p>
 
-Petal.AI is an innovative iOS application designed to provide personalized learning experiences through AI-powered tutoring. This project is a simple demonstration with no goals of active development.
+## Overview
 
-### iOS App Components:
-- **Swift & SwiftUI**: Built using Swift 5.0 and SwiftUI for a native iOS experience.
-- **Minimum iOS Version**: iOS 17.0+
-- **Device Support**: iPhone (Portrait mode)
+Petal.AI is a personal AI study companion for students, built natively for iOS using
+SwiftUI and powered by Google's Gemini API. The app combines a conversational tutor
+with a structured skill-based curriculum — rather than a generic chatbot, Petal loads
+a curated dataset of skills and questions from a CSV file, giving the AI grounded,
+curriculum-relevant context for each session. Students can track their consistency
+through a built-in streak system that rewards daily practice, while the clean
+pink-themed interface keeps the focus on learning.
 
-### Project Structure
-The project follows a modular architecture with the following components:
-
-#### iOS App Core Components
-```
-Petal.AI/
-├── Petal_AIApp.swift       # Main application entry point
-├── ContentView.swift       # Primary user interface container
-├── APIKey.swift           # Secure API key management
-├── FeedbackManager.swift   # User feedback handling
-├── StreakCardView.swift   # UI component for tracking learning progress
-└── Theme.swift            # Application-wide styling definitions
-```
-
+<table align="center">
+  <tr>
+    <td valign="top" width="55%">
 
 ## Features
 
-- **Personalized Tutoring**: AI-driven tutoring sessions tailored to individual learning styles.
-- **Progress Tracking**: Visualize learning progress with interactive streak cards.
-- **Secure API Integration**: Add your own API key for LLM integration
+- **Conversational AI tutor** — chat-based interface powered by Google Gemini with a
+  custom system prompt tuned for tutoring
+- **Skill-based curriculum** — structured question and skill data loaded dynamically
+  from `skills.csv` via `CSVDataManager`
+- **Study streak tracking** — dedicated `StreakCardView` that logs and displays
+  consecutive study days
+- **Custom chat UI** — native SwiftUI message bubbles, loading spinner, and text input
+  built from scratch
+- **Haptic feedback** — tactile responses on key interactions via `FeedbackManager`
+- **Theming** — consistent app-wide colour palette defined in `Theme.swift`
 
-## Getting Started
+    </td>
+    <td valign="top" align="center" width="45%">
+      <img src="Petal.AI/ChatView.png" alt="Petal.AI Chat View" width="200"/>
+    </td>
+  </tr>
+</table>
 
-To explore the project, clone the repository and open it in Xcode. Ensure you have the necessary dependencies and a valid Gemini API key configured in `Petal.AI/Petal.AI/GenerativeAI-Info.plist`. And if not detected, add the the generative-ai-swift package for the Google Gemini API.
+## Tech Stack
+| | |
+|---|---|
+| Language | Swift |
+| Framework | SwiftUI |
+| AI | Google Gemini API (`GoogleGenerativeAI`) |
+| Data | CSV (`skills.csv`) via `CSVDataManager` |
+| Platform | iOS 17+ |
 
-## Contributing
+## Requirements
+- Xcode 15+
+- iOS 17+ device or simulator
+- A [Google Gemini API key](https://aistudio.google.com/app/apikey)
 
-As this project is not actively developed, contributions are not currently being accepted. However, feel free to fork the repository and experiment on your own.
+## Setup
+1. Clone the repo
+
+```bash
+git clone https://github.com/nitrimandylis/Petal.AI.git
+cd Petal.AI
+```
+
+2. Open the project in Xcode
+
+```bash
+open Petal.AI.xcodeproj
+```
+
+3. Add your Gemini API key to `GenerativeAI-Info.plist`:
+
+```xml
+<key>API_KEY</key>
+<string>YOUR_GEMINI_API_KEY</string>
+```
+
+4. Build and run on a simulator or physical device (⌘R)
+
+## Project Structure
+```
+Petal.AI/
+├── Petal_AIApp.swift       # App entry point
+├── ContentView.swift       # Main UI and chat logic
+├── MessageBubble.swift     # Chat bubble component
+├── StreakCardView.swift     # Study streak UI
+├── LoadingSpinner.swift    # Loading animation
+├── CSVDataManager.swift    # Skill dataset loader
+├── FeedbackManager.swift   # Haptic feedback
+├── Theme.swift             # App-wide colour theme
+├── APIKey.swift            # API key resolution
+├── skills.csv              # Skill question dataset
+├── system_prompt.txt       # Gemini system prompt
+└── GenerativeAI-Info.plist # API key config (gitignored)
+```
 
 ## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-
-- Thanks to the Swift and SwiftUI communities for their invaluable resources and support.
-
+Apache License 2.0 — see [LICENSE](LICENSE) for details.
