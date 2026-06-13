@@ -1,99 +1,101 @@
-<p align="center">
-  <img src="Petal.AI/Assets.xcassets/AppIcon.appiconset/1024.png" alt="Petal.AI" width="250"/>
-</p>
+<div align="center">
 
-<p align="center">
-  <strong>Petal.AI</strong><br>
-  An AI-powered iOS tutoring app built in SwiftUI
-</p>
+<img src="Petal.AI/Assets.xcassets/AppIcon.appiconset/1024.png" alt="Petal.AI" width="160"/>
 
-## Overview
+### `PETAL.AI // TUTOR IN YOUR POCKET`
 
-Petal.AI is a personal AI study companion for students, built natively for iOS using
-SwiftUI and powered by Google's Gemini API. The app combines a conversational tutor
-with a structured skill-based curriculum — rather than a generic chatbot, Petal loads
-a curated dataset of skills and questions from a CSV file, giving the AI grounded,
-curriculum-relevant context for each session. Students can track their consistency
-through a built-in streak system that rewards daily practice, while the clean
-pink-themed interface keeps the focus on learning.
+*an AI study companion for iOS — SwiftUI, Gemini, and a streak system powered by gentle guilt*
+
+![platform](https://img.shields.io/badge/platform-iOS_17%2B-ff7aa2?style=flat-square&labelColor=111111)
+![theme](https://img.shields.io/badge/theme-pink_(non--negotiable)-ff7aa2?style=flat-square&labelColor=111111)
+![curriculum](https://img.shields.io/badge/curriculum-one_csv,_fully_loaded-ffd1dc?style=flat-square&labelColor=111111)
+![streaks](https://img.shields.io/badge/streaks-guilt_powered-ffd1dc?style=flat-square&labelColor=111111)
+![haptics](https://img.shields.io/badge/haptics-yes,_it_buzzes_encouragingly-ff7aa2?style=flat-square&labelColor=111111)
+
+</div>
+
+---
+
+## 🌸 What is this
+
+A personal AI tutor built natively for iOS in **SwiftUI**, powered by
+**Google's Gemini API**. Not a generic chatbot with a school uniform on —
+Petal loads a curated dataset of skills and questions from a CSV via
+`CSVDataManager`, so the AI walks into every session already knowing the
+curriculum. A streak system tracks consecutive study days, haptics reward the
+taps, and the pink theme keeps morale up while the questions don't.
+
+```console
+nick@petal:~$ tutor --session
+[✓] skills.csv loaded. system prompt armed. gemini awake.
+[i] streak: 12 days. the card knows if you skip. it always knows.
+```
+
+## 📚 The features
 
 <table align="center">
   <tr>
     <td valign="top" width="55%">
 
-## Features
-
-- **Conversational AI tutor** — chat-based interface powered by Google Gemini with a
-  custom system prompt tuned for tutoring
-- **Skill-based curriculum** — structured question and skill data loaded dynamically
-  from `skills.csv` via `CSVDataManager`
-- **Study streak tracking** — dedicated `StreakCardView` that logs and displays
-  consecutive study days
-- **Custom chat UI** — native SwiftUI message bubbles, loading spinner, and text input
-  built from scratch
-- **Haptic feedback** — tactile responses on key interactions via `FeedbackManager`
-- **Theming** — consistent app-wide colour palette defined in `Theme.swift`
+| | feature | what it actually does |
+|---|---|---|
+| 01 | **AI tutor chat** | Gemini behind a custom tutoring system prompt — explains, quizzes, doesn't just answer |
+| 02 | **skill curriculum** | structured questions and skills loaded from `skills.csv` via `CSVDataManager` |
+| 03 | **streak tracking** | `StreakCardView` logs consecutive study days. motivation through mild surveillance |
+| 04 | **custom chat UI** | native SwiftUI bubbles, loading spinner, input bar — built from scratch |
+| 05 | **haptic feedback** | `FeedbackManager` makes key interactions physically satisfying |
+| 06 | **theming** | one palette to rule them all, defined in `Theme.swift` |
 
     </td>
     <td valign="top" align="center" width="45%">
       <img src="Petal.AI/ChatView.png" alt="Petal.AI Chat View" width="200"/>
+      <br/><sub><i>the chat view. yes, it's pink. see badge two.</i></sub>
     </td>
   </tr>
 </table>
 
-## Tech Stack
-| | |
-|---|---|
-| Language | Swift |
-| Framework | SwiftUI |
-| AI | Google Gemini API (`GoogleGenerativeAI`) |
-| Data | CSV (`skills.csv`) via `CSVDataManager` |
-| Platform | iOS 17+ |
+## 🚀 Run it
 
-## Requirements
-- Xcode 15+
-- iOS 17+ device or simulator
-- A [Google Gemini API key](https://aistudio.google.com/app/apikey)
-
-## Setup
-1. Clone the repo
+Requires **Xcode 15+**, an **iOS 17+** device or simulator, and a
+[Google Gemini API key](https://aistudio.google.com/app/apikey).
 
 ```bash
 git clone https://github.com/nitrimandylis/Petal.AI.git
 cd Petal.AI
-```
-
-2. Open the project in Xcode
-
-```bash
 open Petal.AI.xcodeproj
 ```
 
-3. Add your Gemini API key to `GenerativeAI-Info.plist`:
+Add your key to `GenerativeAI-Info.plist`:
 
 ```xml
 <key>API_KEY</key>
 <string>YOUR_GEMINI_API_KEY</string>
 ```
 
-4. Build and run on a simulator or physical device (⌘R)
+Then <kbd>⌘R</kbd>. The petal blooms.
 
-## Project Structure
-```
-Petal.AI/
-├── Petal_AIApp.swift       # App entry point
-├── ContentView.swift       # Main UI and chat logic
-├── MessageBubble.swift     # Chat bubble component
-├── StreakCardView.swift     # Study streak UI
-├── LoadingSpinner.swift    # Loading animation
-├── CSVDataManager.swift    # Skill dataset loader
-├── FeedbackManager.swift   # Haptic feedback
-├── Theme.swift             # App-wide colour theme
-├── APIKey.swift            # API key resolution
-├── skills.csv              # Skill question dataset
-├── system_prompt.txt       # Gemini system prompt
-└── GenerativeAI-Info.plist # API key config (gitignored)
-```
+## 🔩 Under the hood
 
-## License
-Apache License 2.0 — see [LICENSE](LICENSE) for details.
+| file | job |
+|---|---|
+| `Petal_AIApp.swift` | app entry point |
+| `ContentView.swift` | the main stage |
+| `CSVDataManager.swift` | parses `skills.csv` into the curriculum the tutor teaches from |
+| `MessageBubble.swift` / `LoadingSpinner.swift` | the hand-built chat UI |
+| `StreakCardView.swift` | the streak ledger. it remembers |
+| `FeedbackManager.swift` | haptics |
+| `Theme.swift` | the pink. centralized |
+| `system_prompt.txt` | the tutor's personality and pedagogy |
+
+**Stack:** Swift · SwiftUI · Google Gemini API (`GoogleGenerativeAI`) ·
+CSV-grounded context · iOS 17+.
+
+---
+
+<div align="center">
+
+**[Nick Trimandylis](https://github.com/nitrimandylis)**
+
+`STUDY DAILY OR THE STREAK CARD GETS SAD`
+
+</div>
