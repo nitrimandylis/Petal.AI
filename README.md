@@ -54,6 +54,27 @@ nick@petal:~$ tutor --session
   </tr>
 </table>
 
+## 🧪 The model that didn't ship
+
+Petal was supposed to run on device. The original plan was to fine-tune
+**GPT-2** on `skills.csv`, convert it to CoreML, and bundle it in the app: no
+API key, no network, no per-request cost. That work lives in a separate repo,
+`Petal.AI-finetuning`, and it failed for two reasons worth separating.
+
+The **recipe** was broken. Loss was computed over the padding and over the
+prompt, the effective batch size was 64 against a dataset of 84 rows (about one
+weight update per epoch), and there was no validation split to make any of that
+visible. The dataset was also malformed enough that the loader silently dropped
+17 rows and truncated others mid-sentence.
+
+The **model** was the wrong size, and that part was not fixable. GPT-2 124M has
+no instruction tuning and almost no world knowledge, so 84 examples were being
+asked to install a format, a task, and a personality at once. Fixing every bug
+above produces a correct training run and still not a usable tutor.
+
+So Petal ships Gemini, and the on-device version waits for a base model that
+can actually do the job. The fine-tuning repo keeps the full post-mortem.
+
 ## 🚀 Run it
 
 Requires **Xcode 15+**, an **iOS 17+** device or simulator, and a
@@ -89,6 +110,12 @@ Then <kbd>⌘R</kbd>. The petal blooms.
 
 **Stack:** Swift · SwiftUI · Google Gemini API (`GoogleGenerativeAI`) ·
 CSV-grounded context · iOS 17+.
+
+> **Note on the SDK.** Petal pins `google/generative-ai-swift` 0.5.6, which
+> Google has since archived in favour of Firebase AI Logic. The pinned version
+> still works against the Gemini API, but the package will not receive updates.
+> A future version either moves to Firebase AI Logic or drops the dependency
+> for a direct `URLSession` call.
 
 ---
 
