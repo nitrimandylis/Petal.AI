@@ -63,3 +63,6 @@ fastlane/test_output
 
 # Code Injection
 iOSInjectionProject/
+
+# Secrets
+Secrets.xcconfig

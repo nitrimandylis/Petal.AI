@@ -1,0 +1,71 @@
+import Foundation
+import Observation
+
+// Holds the one running conversation and saves it to a JSON file.
+@Observable
+final class ChatStore {
+    var messages: [Message] = []
+    var isSending = false
+
+    private let maxSavedMessages = 50
+    private let maxContextMessages = 20
+    private let fileURL = URL.documentsDirectory.appending(path: "chat.json")
+
+    init() {
+        if let data = try? Data(contentsOf: fileURL),
+           let saved = try? JSONDecoder().decode([Message].self, from: data) {
+            // An empty reply means the app closed mid-answer; drop it.
+            messages = saved.filter { !$0.text.isEmpty }
+        }
+    }
+
+    func send(_ text: String) async {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.isEmpty || isSending {
+            return
+        }
+
+        messages.append(Message(text: trimmed, isUser: true))
+        Streak.markPracticed()
+        isSending = true
+
+        // Only the last few messages go to the model, to keep requests small.
+        let history = Array(messages.suffix(maxContextMessages))
+
+        // Empty reply bubble that fills in as the answer streams.
+        messages.append(Message(text: "", isUser: false))
+        let replyIndex = messages.count - 1
+
+        do {
+            try await NIMClient.streamReply(history: history) { chunk in
+                messages[replyIndex].text += chunk
+            }
+            if messages[replyIndex].text.isEmpty {
+                messages[replyIndex].text = "Sorry, I didn't get a reply. Please try again."
+            }
+        } catch {
+            messages[replyIndex].text = error.localizedDescription
+        }
+
+        isSending = false
+        save()
+    }
+
+    func clear() {
+        // Clearing mid-reply would pull the reply bubble out from under the stream.
+        if isSending {
+            return
+        }
+        messages.removeAll()
+        save()
+    }
+
+    private func save() {
+        if messages.count > maxSavedMessages {
+            messages.removeFirst(messages.count - maxSavedMessages)
+        }
+        if let data = try? JSONEncoder().encode(messages) {
+            try? data.write(to: fileURL)
+        }
+    }
+}

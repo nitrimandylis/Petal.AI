@@ -9,18 +9,13 @@ import SwiftUI
 
 @main
 struct Petal_AIApp: App {
-    @Environment(\.scenePhase) private var scenePhase
-    
+    @State private var chat = ChatStore()
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(chat)
                 .preferredColorScheme(.light)
-        }
-        .onChange(of: scenePhase) { oldPhase, newPhase in
-            if newPhase == .background {
-                // Save any pending state and perform cleanup
-                UserDefaults.standard.synchronize()
-            }
         }
     }
 }
