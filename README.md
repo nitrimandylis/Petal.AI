@@ -4,7 +4,7 @@
 
 ### `PETAL.AI // TUTOR IN YOUR POCKET`
 
-*an AI soft-skills coach for iOS: SwiftUI, NVIDIA NIM, and a streak system powered by gentle guilt*
+*an AI soft-skills coach for iOS: SwiftUI, Claude Haiku, and a streak system powered by gentle guilt*
 
 ![platform](https://img.shields.io/badge/platform-iOS_17%2B-ff7aa2?style=flat-square&labelColor=111111)
 ![theme](https://img.shields.io/badge/theme-pink_(non--negotiable)-ff7aa2?style=flat-square&labelColor=111111)
@@ -19,7 +19,7 @@
 ## 🌸 What is this
 
 A personal soft-skills coach built natively for iOS in **SwiftUI**, running on
-**NVIDIA NIM**. Petal coaches public speaking, confidence, negotiation, conflict,
+**Claude Haiku 5.5**. Petal coaches public speaking, confidence, negotiation, conflict,
 time management and a dozen more: one concrete thing to try, then a question
 that moves you forward, or a role-play when you want to practise. Replies
 stream in word by word, the conversation is remembered, a streak tracks
@@ -27,7 +27,7 @@ consecutive practice days, and the pink theme keeps morale up.
 
 ```console
 nick@petal:~$ tutor --session
-[✓] system prompt armed. nemotron awake. streaming.
+[✓] system prompt armed. haiku awake. streaming.
 [i] streak: 12 days. the card knows if you skip. it always knows.
 ```
 
@@ -39,7 +39,7 @@ nick@petal:~$ tutor --session
 
 | | feature | what it actually does |
 |---|---|---|
-| 01 | **AI coach chat** | NVIDIA NIM behind a coaching system prompt, streamed token by token, remembers the conversation |
+| 01 | **AI coach chat** | Claude Haiku behind a coaching system prompt, streamed token by token, remembers the conversation |
 | 02 | **18 soft skills** | public speaking to time management, listed in `system_prompt.txt` |
 | 03 | **streak tracking** | `StreakCardView` shows this week and your run of consecutive days. motivation through mild surveillance |
 | 04 | **custom chat UI** | native SwiftUI bubbles with markdown, streaming reply, input bar |
@@ -72,13 +72,13 @@ no instruction tuning and almost no world knowledge, so 84 examples were being
 asked to install a format, a task, and a personality at once. Fixing every bug
 above produces a correct training run and still not a usable tutor.
 
-So Petal shipped Gemini (and now runs on NVIDIA NIM), and the on-device version waits for a base model that
+So Petal shipped Gemini, then NVIDIA NIM until its Nemotron model was retired, and now runs on Claude Haiku. The on-device version waits for a base model that
 can actually do the job. The fine-tuning repo keeps the full post-mortem.
 
 ## 🚀 Run it
 
 Requires **Xcode 26+**, an **iOS 17+** device or simulator, and a free
-[NVIDIA NIM API key](https://build.nvidia.com).
+[Claude API key](https://platform.claude.com).
 
 ```bash
 git clone https://github.com/nitrimandylis/Petal.AI.git
@@ -98,13 +98,13 @@ installs and launches on a connected iPhone (set `DEVICE` inside it first).
 | `ContentView.swift` | the three tabs |
 | `HomeView.swift` / `ChatView.swift` / `SettingsView.swift` | one file per tab |
 | `ChatStore.swift` | the one running conversation, saved as JSON |
-| `NIMClient.swift` | the streaming call to NVIDIA NIM, plain `URLSession` |
+| `ClaudeClient.swift` | the streaming call to Claude, plain `URLSession` |
 | `Streak.swift` / `StreakCardView.swift` | the streak ledger. it remembers |
 | `Reminders.swift` | the daily 9 AM notification |
 | `Theme.swift` | the pink. centralized |
 | `system_prompt.txt` | the coach's personality and topics |
 
-**Stack:** Swift 6 · SwiftUI · NVIDIA NIM (OpenAI-compatible, no SDK) ·
+**Stack:** Swift 6 · SwiftUI · Claude Messages API (no SDK) ·
 iOS 17+. Tests: `xcodebuild test` runs the streak and stream-parsing checks.
 
 ---

@@ -37,7 +37,7 @@ final class ChatStore {
         let replyIndex = messages.count - 1
 
         do {
-            try await NIMClient.streamReply(history: history) { chunk in
+            try await ClaudeClient.streamReply(history: history) { chunk in
                 messages[replyIndex].text += chunk
             }
             if messages[replyIndex].text.isEmpty {
