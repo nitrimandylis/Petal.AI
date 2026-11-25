@@ -8,12 +8,11 @@
   uv run bakeoff.py reveal picks.json   judge the replies, unblind, write results.md
   uv run bakeoff.py selftest            check the small helpers, no API calls
 
-Needs ANTHROPIC_API_KEY and NVIDIA_API_KEY in the shell environment.
+Claude: log in once with `ant auth login`. NVIDIA: read from ../Secrets.xcconfig.
 """
 
 import html
 import json
-import os
 import random
 import re
 import sys
@@ -57,10 +56,31 @@ def parse_nim_line(line):
     return chunk["choices"][0].get("delta", {}).get("content")
 
 
+def read_xcconfig_value(path, name):
+    """Finds a line like `NAME = value` in an Xcode config file. Returns None if it isn't there."""
+    if not path.exists():
+        return None
+    for line in path.read_text().splitlines():
+        if "=" not in line or line.strip().startswith("//"):
+            continue
+        key, value = line.split("=", 1)
+        if key.strip() == name and value.strip():
+            return value.strip()
+    return None
+
+
+def nvidia_key():
+    """The same key the app uses, from Secrets.xcconfig."""
+    key = read_xcconfig_value(HERE.parent / "Secrets.xcconfig", "NVIDIA_API_KEY")
+    if key is None:
+        sys.exit("No NVIDIA_API_KEY in Secrets.xcconfig.")
+    return key
+
+
 def ask_nim(history):
     """Sends the conversation to Nemotron. Returns (reply text, seconds to first token)."""
     messages = [{"role": "system", "content": SYSTEM_PROMPT}] + history
-    headers = {"Authorization": f"Bearer {os.environ['NVIDIA_API_KEY']}"}
+    headers = {"Authorization": f"Bearer {nvidia_key()}"}
     body = {"model": NIM_MODEL, "messages": messages, "stream": True}
 
     start = time.monotonic()
@@ -429,6 +449,13 @@ def cmd_selftest():
     assert word_flags(long_reply) == ["reply 1 is 150 words"]
     assert average([1.0, None, 3.0]) == 2.0
     assert average([None]) is None
+
+    import tempfile
+    config = Path(tempfile.mkdtemp()) / "test.xcconfig"
+    config.write_text("// comment = no\nNVIDIA_API_KEY = nvapi-abc\nEMPTY =\n")
+    assert read_xcconfig_value(config, "NVIDIA_API_KEY") == "nvapi-abc"
+    assert read_xcconfig_value(config, "EMPTY") is None
+    assert read_xcconfig_value(config, "MISSING") is None
     print("selftest ok")
 
 
