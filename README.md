@@ -12,15 +12,13 @@
 ![streaks](https://img.shields.io/badge/streaks-guilt_powered-ffd1dc?style=flat-square&labelColor=111111)
 ![haptics](https://img.shields.io/badge/haptics-yes,_it_buzzes_encouragingly-ff7aa2?style=flat-square&labelColor=111111)
 
-<br/><br/>
-<img src="ChatView.png" alt="Petal.AI chat view" width="260"/>
-<br/><sub><i>the chat view. yes, it's pink. see badge two.</i></sub>
-
 </div>
 
 ---
 
 ## 🌸 What is this
+
+<img src="ChatView.png" alt="Petal.AI chat view" width="230" align="right"/>
 
 A personal soft-skills coach built natively for iOS in **SwiftUI**, running on
 **Claude Haiku 5.5**. Petal coaches public speaking, confidence, negotiation, conflict,
@@ -37,14 +35,12 @@ nick@petal:~$ tutor --session
 
 ## 📚 The features
 
-| | feature | what it actually does |
-|---|---|---|
-| 01 | **AI coach chat** | Claude Haiku behind a coaching system prompt, revealed word by word, remembers the conversation |
-| 02 | **18 soft skills** | public speaking to time management, listed in `system_prompt.txt` |
-| 03 | **streak tracking** | the flame in the nav bar counts consecutive days; tap it for the week. motivation through mild surveillance |
-| 04 | **chat-first UI** | one screen, native SwiftUI bubbles, streaming reply, tap to retry a failed reply, dark mode |
-| 05 | **daily reminder** | a 9 AM nudge, toggled in Settings |
-| 06 | **theming** | one pink accent on system colours, defined in `Theme.swift` |
+- `01` **AI coach chat**: Claude Haiku behind a coaching system prompt, revealed word by word, remembers the conversation
+- `02` **18 soft skills**: public speaking to time management, listed in `system_prompt.txt`
+- `03` **streak tracking**: the flame in the nav bar counts consecutive days; tap it for the week. motivation through mild surveillance
+- `04` **chat-first UI**: one screen, native SwiftUI bubbles, streaming reply, tap to retry a failed reply, dark mode
+- `05` **daily reminder**: a 9 AM nudge, toggled in Settings
+- `06` **theming**: one pink accent on system colours, defined in `Theme.swift`
 
 ## 🧪 The model that didn't ship
 
