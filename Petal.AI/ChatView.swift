@@ -11,6 +11,7 @@ struct ChatView: View {
     @State private var showStreak = false
     @State private var showSettings = false
     @State private var confirmNewChat = false
+    @State private var sendCount = 0  // bounces the send arrow once per tap
 
     var body: some View {
         NavigationStack {
@@ -20,11 +21,14 @@ struct ChatView: View {
                         ForEach(chat.messages) { message in
                             bubble(for: message)
                                 .id(message.id)
-                                .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
+                                .transition(.asymmetric(
+                                    insertion: reduceMotion ? .opacity : .offset(y: 16).combined(with: .opacity),
+                                    removal: .opacity
+                                ))
                         }
                     }
                     .padding()
-                    .animation(reduceMotion ? nil : .spring(duration: 0.4, bounce: 0.25), value: chat.messages.count)
+                    .animation(reduceMotion ? .easeOut(duration: 0.2) : .spring(duration: 0.4, bounce: 0.25), value: chat.messages.count)
                 }
                 .defaultScrollAnchor(.bottom)
                 .scrollDismissesKeyboard(.interactively)
@@ -77,9 +81,15 @@ struct ChatView: View {
                 SettingsView()
             }
         }
-        // One tap of feedback when Petal finishes replying.
-        .sensoryFeedback(.impact(weight: .light), trigger: chat.isSending) { wasSending, isSending in
-            wasSending && !isSending
+        // One tap of feedback when Petal finishes replying, a different one if it failed.
+        .sensoryFeedback(trigger: chat.isSending) { wasSending, isSending in
+            if !wasSending || isSending {
+                return nil
+            }
+            if chat.messages.last?.failed == true {
+                return .error
+            }
+            return .impact(weight: .light)
         }
     }
 
@@ -94,7 +104,7 @@ struct ChatView: View {
             } label: {
                 MessageBubble(message: message)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressScaleStyle())
         } else {
             MessageBubble(message: message)
         }
@@ -113,6 +123,7 @@ struct ChatView: View {
                 Text("\(count)")
                     .monospacedDigit()
                     .contentTransition(.numericText())
+                    .animation(.snappy, value: count)
             }
             .fontWeight(.semibold)
             .foregroundStyle(count > 0 ? Theme.pink : Color.secondary)
@@ -136,6 +147,7 @@ struct ChatView: View {
             Button {
                 let text = draft
                 draft = ""
+                sendCount += 1
                 Task {
                     await chat.send(text)
                 }
@@ -143,7 +155,7 @@ struct ChatView: View {
                 Image(systemName: "arrow.up.circle.fill")
                     .font(.system(size: 36))
                     .foregroundStyle(canSend ? Theme.pink : Color.secondary.opacity(0.4))
-                    .symbolEffect(.bounce, value: chat.messages.count)
+                    .symbolEffect(.bounce, value: sendCount)
                     .symbolEffectsRemoved(reduceMotion)
             }
             .disabled(!canSend)
@@ -176,7 +188,7 @@ struct EmptyChatView: View {
         .opacity(appeared ? 1 : 0)
         .allowsHitTesting(false)
         .onAppear {
-            withAnimation(reduceMotion ? .easeIn(duration: 0.2) : .spring(duration: 0.6, bounce: 0.4)) {
+            withAnimation(reduceMotion ? .easeOut(duration: 0.2) : .spring(duration: 0.6, bounce: 0.4)) {
                 appeared = true
             }
         }

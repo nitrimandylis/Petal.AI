@@ -6,3 +6,12 @@ enum Theme {
     static let replyBubble = Color(.secondarySystemBackground)
     static let failedBubble = Color.red.opacity(0.15)
 }
+
+// Shrinks a button slightly while pressed, so the tap feels heard.
+struct PressScaleStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
+    }
+}
