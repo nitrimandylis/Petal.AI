@@ -18,7 +18,7 @@ enum ClaudeClient {
     }()
 
     // Sends the conversation and calls onChunk with each piece of the reply as it arrives.
-    static func streamReply(history: [Message], onChunk: (String) -> Void) async throws {
+    static func streamReply(history: [Message], onChunk: (String) async -> Void) async throws {
         if apiKey.isEmpty {
             throw ClaudeError.missingKey
         }
@@ -50,7 +50,7 @@ enum ClaudeClient {
         for try await line in bytes.lines {
             switch parseEvent(line) {
             case .text(let chunk):
-                onChunk(chunk)
+                await onChunk(chunk)
             case .refusal:
                 throw ClaudeError.refused
             case nil:

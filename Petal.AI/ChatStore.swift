@@ -9,6 +9,9 @@ final class ChatStore {
 
     private let maxSavedMessages = 50
     private let maxContextMessages = 20
+    // Pause between words while a reply appears. Haiku sends text in bursts,
+    // so without this whole sentences land at once. 30 ms is about 30 words a second.
+    private let wordDelay = Duration.milliseconds(30)
     private let fileURL = URL.documentsDirectory.appending(path: "chat.json")
 
     init() {
@@ -62,7 +65,7 @@ final class ChatStore {
 
         do {
             try await ClaudeClient.streamReply(history: history) { chunk in
-                messages[replyIndex].text += chunk
+                await reveal(chunk, at: replyIndex)
             }
             if messages[replyIndex].text.isEmpty {
                 messages[replyIndex].failed = true
@@ -77,6 +80,21 @@ final class ChatStore {
 
         isSending = false
         save()
+    }
+
+    // Adds a chunk to the reply one word at a time.
+    // The network keeps buffering while this waits, so no text is lost.
+    private func reveal(_ chunk: String, at index: Int) async {
+        var word = ""
+        for character in chunk {
+            word.append(character)
+            if character == " " || character == "\n" {
+                messages[index].text += word
+                word = ""
+                try? await Task.sleep(for: wordDelay)
+            }
+        }
+        messages[index].text += word
     }
 
     private func removeFailedReply() {
