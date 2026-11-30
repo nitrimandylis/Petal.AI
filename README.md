@@ -33,7 +33,7 @@ nick@petal:~$ tutor --session
 [i] streak: 12 days. the card knows if you skip. it always knows.
 ```
 
-## 📚 The features
+### 📚 The features
 
 - `01` **AI coach chat**: Claude Haiku behind a coaching system prompt, revealed word by word, remembers the conversation
 - `02` **18 soft skills**: public speaking to time management, listed in `system_prompt.txt`
