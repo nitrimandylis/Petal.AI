@@ -33,10 +33,6 @@ nick@petal:~$ tutor --session
 
 ## 📚 The features
 
-<table align="center">
-  <tr>
-    <td valign="top" width="55%">
-
 | | feature | what it actually does |
 |---|---|---|
 | 01 | **AI coach chat** | Claude Haiku behind a coaching system prompt, revealed word by word, remembers the conversation |
@@ -46,13 +42,10 @@ nick@petal:~$ tutor --session
 | 05 | **daily reminder** | a 9 AM nudge, toggled in Settings |
 | 06 | **theming** | one pink accent on system colours, defined in `Theme.swift` |
 
-</td>
-<td valign="top" align="center" width="45%">
-<img src="ChatView.png" alt="Petal.AI Chat View" width="200"/>
+<div align="center">
+<img src="ChatView.png" alt="Petal.AI Chat View" width="280"/>
 <br/><sub><i>the chat view. yes, it's pink. see badge two.</i></sub>
-</td>
-  </tr>
-</table>
+</div>
 
 ## 🧪 The model that didn't ship
 
