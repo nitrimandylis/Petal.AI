@@ -25,8 +25,32 @@ final class ChatStore {
             return
         }
 
+        // Sending something new replaces a failed reply that was never retried.
+        removeFailedReply()
         messages.append(Message(text: trimmed, isUser: true))
         Streak.markPracticed()
+        await fetchReply()
+    }
+
+    // Asks again for the reply that failed.
+    func retry() async {
+        if isSending {
+            return
+        }
+        removeFailedReply()
+        await fetchReply()
+    }
+
+    func clear() {
+        // Clearing mid-reply would pull the reply bubble out from under the stream.
+        if isSending {
+            return
+        }
+        messages.removeAll()
+        save()
+    }
+
+    private func fetchReply() async {
         isSending = true
 
         // Only the last few messages go to the model, to keep requests small.
@@ -41,30 +65,33 @@ final class ChatStore {
                 messages[replyIndex].text += chunk
             }
             if messages[replyIndex].text.isEmpty {
-                messages[replyIndex].text = "Sorry, I didn't get a reply. Please try again."
+                messages[replyIndex].failed = true
             }
         } catch {
-            messages[replyIndex].text = error.localizedDescription
+            messages[replyIndex].failed = true
+        }
+
+        if messages[replyIndex].failed {
+            messages[replyIndex].text = "Couldn't reach Petal. Tap to retry."
         }
 
         isSending = false
         save()
     }
 
-    func clear() {
-        // Clearing mid-reply would pull the reply bubble out from under the stream.
-        if isSending {
-            return
+    private func removeFailedReply() {
+        if let last = messages.last, last.failed {
+            messages.removeLast()
         }
-        messages.removeAll()
-        save()
     }
 
     private func save() {
         if messages.count > maxSavedMessages {
             messages.removeFirst(messages.count - maxSavedMessages)
         }
-        if let data = try? JSONEncoder().encode(messages) {
+        // Failed replies stay on screen but never reach the file (or the model).
+        let toSave = messages.filter { !$0.failed }
+        if let data = try? JSONEncoder().encode(toSave) {
             try? data.write(to: fileURL)
         }
     }

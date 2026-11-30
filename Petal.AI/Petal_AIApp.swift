@@ -13,9 +13,9 @@ struct Petal_AIApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ChatView()
                 .environment(chat)
-                .preferredColorScheme(.light)
+                .tint(Theme.pink)
         }
     }
 }

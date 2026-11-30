@@ -48,3 +48,13 @@ struct HistoryTests {
         #expect(roles == ["user", "assistant"])
     }
 }
+
+struct MessageSavingTests {
+    // chat.json files saved before `failed` existed must still load.
+    @Test func oldSavedMessagesStillLoad() throws {
+        let old = #"[{"id":"9A1B2C3D-0000-0000-0000-000000000000","text":"hi","isUser":true,"timestamp":0}]"#
+        let messages = try JSONDecoder().decode([Message].self, from: Data(old.utf8))
+        #expect(messages.count == 1)
+        #expect(messages[0].failed == false)
+    }
+}

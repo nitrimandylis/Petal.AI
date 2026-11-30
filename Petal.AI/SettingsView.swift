@@ -1,42 +1,36 @@
 import SwiftUI
 
 struct SettingsView: View {
+    @Environment(\.dismiss) private var dismiss
     @AppStorage("remindersOn") private var remindersOn = false
 
+    private var version: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
+    }
+
     var body: some View {
-        ZStack {
-            Theme.primaryPink.ignoresSafeArea()
-
-            VStack(spacing: Theme.cardSpacing) {
-                VStack(alignment: .leading) {
-                    Text("Reminders")
-                        .font(.headline)
+        NavigationStack {
+            Form {
+                Section("Reminders") {
                     Toggle("Daily reminder at 9 AM", isOn: $remindersOn)
-                        .tint(Theme.accentColor)
                 }
-                .card()
 
-                VStack(alignment: .leading) {
-                    Text("Feedback")
-                        .font(.headline)
+                Section("Feedback") {
                     Link("Send feedback", destination: URL(string: "mailto:nikolas.trim8@gmail.com?subject=Petal%20feedback")!)
-                        .buttonStyle(PillButtonStyle())
                 }
-                .card()
 
-                VStack(alignment: .leading) {
-                    Text("About")
-                        .font(.headline)
-                    Text("Version 2.0")
-                    Text("Developed by Nick Trimandylis")
+                Section("About") {
+                    LabeledContent("Version", value: version)
+                    LabeledContent("Developer", value: "Nick Trimandylis")
                 }
-                .font(.subheadline)
-                .card()
-
-                Spacer()
             }
-            .padding(.top)
-            .foregroundStyle(.white)
+            .navigationTitle("Settings")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                Button("Done") {
+                    dismiss()
+                }
+            }
         }
         .onChange(of: remindersOn) {
             if remindersOn {

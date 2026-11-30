@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="Petal.AI/Assets.xcassets/AppIcon.appiconset/1024.png" alt="Petal.AI" width="160"/>
+<img src="Petal.AI/Assets.xcassets/AppIcon.appiconset/icon-light.png" alt="Petal.AI" width="160"/>
 
 ### `PETAL.AI // TUTOR IN YOUR POCKET`
 
@@ -41,10 +41,10 @@ nick@petal:~$ tutor --session
 |---|---|---|
 | 01 | **AI coach chat** | Claude Haiku behind a coaching system prompt, streamed token by token, remembers the conversation |
 | 02 | **18 soft skills** | public speaking to time management, listed in `system_prompt.txt` |
-| 03 | **streak tracking** | `StreakCardView` shows this week and your run of consecutive days. motivation through mild surveillance |
-| 04 | **custom chat UI** | native SwiftUI bubbles with markdown, streaming reply, input bar |
+| 03 | **streak tracking** | the flame in the nav bar counts consecutive days; tap it for the week. motivation through mild surveillance |
+| 04 | **chat-first UI** | one screen, native SwiftUI bubbles, streaming reply, tap to retry a failed reply, dark mode |
 | 05 | **daily reminder** | a 9 AM nudge, toggled in Settings |
-| 06 | **theming** | one palette to rule them all, defined in `Theme.swift` |
+| 06 | **theming** | one pink accent on system colours, defined in `Theme.swift` |
 
     </td>
     <td valign="top" align="center" width="45%">
@@ -95,13 +95,14 @@ installs and launches on a connected iPhone (set `DEVICE` inside it first).
 | file | job |
 |---|---|
 | `Petal_AIApp.swift` | app entry point |
-| `ContentView.swift` | the three tabs |
-| `HomeView.swift` / `ChatView.swift` / `SettingsView.swift` | one file per tab |
+| `ChatView.swift` | the whole app: chat, nav bar, empty state, composer |
+| `MessageBubble.swift` | one bubble, including the typing dots and the failed-reply row |
+| `StreakSheet.swift` / `SettingsView.swift` | the two sheets |
 | `ChatStore.swift` | the one running conversation, saved as JSON |
 | `ClaudeClient.swift` | the streaming call to Claude, plain `URLSession` |
-| `Streak.swift` / `StreakCardView.swift` | the streak ledger. it remembers |
+| `Streak.swift` | the streak ledger. it remembers |
 | `Reminders.swift` | the daily 9 AM notification |
-| `Theme.swift` | the pink. centralized |
+| `Theme.swift` | the pink. the only colour |
 | `system_prompt.txt` | the coach's personality and topics |
 
 **Stack:** Swift 6 · SwiftUI · Claude Messages API (no SDK) ·
