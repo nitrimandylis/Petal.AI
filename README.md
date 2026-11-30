@@ -39,7 +39,7 @@ nick@petal:~$ tutor --session
 
 | | feature | what it actually does |
 |---|---|---|
-| 01 | **AI coach chat** | Claude Haiku behind a coaching system prompt, streamed token by token, remembers the conversation |
+| 01 | **AI coach chat** | Claude Haiku behind a coaching system prompt, revealed word by word, remembers the conversation |
 | 02 | **18 soft skills** | public speaking to time management, listed in `system_prompt.txt` |
 | 03 | **streak tracking** | the flame in the nav bar counts consecutive days; tap it for the week. motivation through mild surveillance |
 | 04 | **chat-first UI** | one screen, native SwiftUI bubbles, streaming reply, tap to retry a failed reply, dark mode |
@@ -88,7 +88,8 @@ open Petal.AI.xcodeproj
 ```
 
 Then <kbd>⌘R</kbd>. The petal blooms. Or skip the IDE: `./run.sh` builds,
-installs and launches on a connected iPhone (set `DEVICE` inside it first).
+installs and launches on your iPhone over cable or Wi-Fi (set `DEVICE` inside it
+first, and keep the phone unlocked).
 
 ## 🔩 Under the hood
 
@@ -106,7 +107,7 @@ installs and launches on a connected iPhone (set `DEVICE` inside it first).
 | `system_prompt.txt` | the coach's personality and topics |
 
 **Stack:** Swift 6 · SwiftUI · Claude Messages API (no SDK) ·
-iOS 17+. Tests: `xcodebuild test` runs the streak and stream-parsing checks.
+iOS 17+. Tests: `xcodebuild test` runs the streak, stream-parsing, history and saved-chat checks.
 
 ---
 
