@@ -12,6 +12,10 @@
 ![streaks](https://img.shields.io/badge/streaks-guilt_powered-ffd1dc?style=flat-square&labelColor=111111)
 ![haptics](https://img.shields.io/badge/haptics-yes,_it_buzzes_encouragingly-ff7aa2?style=flat-square&labelColor=111111)
 
+<br/><br/>
+<img src="ChatView.png" alt="Petal.AI chat view" width="260"/>
+<br/><sub><i>the chat view. yes, it's pink. see badge two.</i></sub>
+
 </div>
 
 ---
@@ -41,11 +45,6 @@ nick@petal:~$ tutor --session
 | 04 | **chat-first UI** | one screen, native SwiftUI bubbles, streaming reply, tap to retry a failed reply, dark mode |
 | 05 | **daily reminder** | a 9 AM nudge, toggled in Settings |
 | 06 | **theming** | one pink accent on system colours, defined in `Theme.swift` |
-
-<div align="center">
-<img src="ChatView.png" alt="Petal.AI Chat View" width="280"/>
-<br/><sub><i>the chat view. yes, it's pink. see badge two.</i></sub>
-</div>
 
 ## 🧪 The model that didn't ship
 
