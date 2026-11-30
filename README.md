@@ -46,11 +46,11 @@ nick@petal:~$ tutor --session
 | 05 | **daily reminder** | a 9 AM nudge, toggled in Settings |
 | 06 | **theming** | one pink accent on system colours, defined in `Theme.swift` |
 
-    </td>
-    <td valign="top" align="center" width="45%">
-      <img src="ChatView.png" alt="Petal.AI Chat View" width="200"/>
-      <br/><sub><i>the chat view. yes, it's pink. see badge two.</i></sub>
-    </td>
+</td>
+<td valign="top" align="center" width="45%">
+<img src="ChatView.png" alt="Petal.AI Chat View" width="200"/>
+<br/><sub><i>the chat view. yes, it's pink. see badge two.</i></sub>
+</td>
   </tr>
 </table>
 
